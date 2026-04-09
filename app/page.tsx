@@ -261,7 +261,7 @@ const projects: Project[] = [
       "A production-grade Microsoft Teams automation platform with a Rust policy core, TypeScript adapter, approval workflows, auditability, and Azure deployment paths.",
     stack: ["Rust", "TypeScript", "Microsoft Graph", "Azure"],
     accent: "accent-indigo",
-    image: "/images/chat.png",
+    image: "/images/chat-card.webp",
     href: "https://github.com/Finyasy/OfficeClaw"
   },
   {
@@ -362,7 +362,7 @@ export default function Home() {
           <div className="portrait-card">
             <div className="portrait-frame">
               <Image
-                src="/images/KEV_3484.JPG.jpg"
+                src="/images/KEV_3484-hero.webp"
                 alt="Portrait of Bryan Bosire"
                 fill
                 priority
