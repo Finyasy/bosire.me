@@ -28,6 +28,8 @@ type Project = {
   eyebrow: string;
   accent: string;
   image?: string;
+  imageMode?: "cover" | "contain";
+  imageClass?: string;
   motif?: "records" | "learning" | "infrastructure";
   href: string;
 };
@@ -271,7 +273,8 @@ const projects: Project[] = [
       "A local-first medical memory system for EHR question answering, combining FastAPI, React, Docker, and privacy-conscious AI workflows for healthcare use cases.",
     stack: ["FastAPI", "React", "Docker", "Healthcare AI"],
     accent: "accent-emerald",
-    motif: "records",
+    image: "/images/medmemory-landing.webp",
+    imageClass: "project-image-medmemory",
     href: "https://github.com/Finyasy/MedMemory"
   },
   {
@@ -281,7 +284,8 @@ const projects: Project[] = [
       "A high-performance Weight of Evidence encoding and inference library built in Rust with PyO3 bindings for Python, aimed at fast and reliable credit-risk workflows.",
     stack: ["Rust", "PyO3", "Python", "Credit Risk"],
     accent: "accent-amber",
-    motif: "infrastructure",
+    image: "/images/pypi-logo-large.png",
+    imageMode: "contain",
     href: "https://github.com/Finyasy/fastwoe"
   },
   {
@@ -291,7 +295,8 @@ const projects: Project[] = [
       "A gamified learning platform for logic and mathematics with progress tracking, interactive challenges, admin workflows, and a modern Next.js stack.",
     stack: ["Next.js", "TypeScript", "Prisma", "EdTech"],
     accent: "accent-rose",
-    motif: "learning",
+    image: "/images/edutech-landing.webp",
+    imageClass: "project-image-edutech",
     href: "https://github.com/Finyasy/EduTech"
   }
 ];
@@ -440,7 +445,11 @@ export default function Home() {
               target="_blank"
               rel="noreferrer"
             >
-              <div className={`project-image-wrap ${project.accent}`}>
+              <div
+                className={`project-image-wrap ${project.accent} ${
+                  project.imageMode === "contain" ? "project-image-contain" : ""
+                } ${project.imageClass ?? ""}`}
+              >
                 {project.image ? (
                   <>
                     <Image

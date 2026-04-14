@@ -564,9 +564,33 @@ img {
 
 .project-image-wrap img {
   object-fit: cover;
+  object-position: var(--project-image-position, center);
+  transform: var(--project-image-transform, none);
   transition:
     transform 260ms ease,
     filter 260ms ease;
+}
+
+.project-image-wrap.project-image-contain img {
+  object-fit: contain;
+  object-position: center;
+  padding: 10px;
+}
+
+.project-image-wrap.project-image-medmemory img {
+  object-fit: cover;
+  --project-image-position: center 34%;
+  --project-image-transform: scale(1.09);
+  --project-image-hover-transform: scale(1.11);
+  padding: 0;
+}
+
+.project-image-wrap.project-image-edutech img {
+  object-fit: cover;
+  --project-image-position: 42% 18%;
+  --project-image-transform: scale(1);
+  --project-image-hover-transform: scale(1.02);
+  padding: 0;
 }
 
 .project-image-wrap::after {
@@ -644,7 +668,7 @@ img {
 }
 
 .project-card:hover .project-image-wrap img {
-  transform: scale(1.04);
+  transform: var(--project-image-hover-transform, scale(1.04));
   filter: saturate(1.05) contrast(1.04);
 }
 
