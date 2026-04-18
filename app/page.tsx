@@ -69,7 +69,7 @@ const navItems = [
 ];
 
 const metrics: Metric[] = [
-  { value: "KES 5B+", label: "AI-driven lending disbursements supported" },
+  { value: "KES 10B+", label: "AI-driven lending disbursements supported" },
   { value: "90%+", label: "Forecasting accuracy delivered on operational models" },
   { value: "7+ years", label: "Hands-on ML, NLP, and production data work" }
 ];
@@ -100,9 +100,9 @@ const experience: ExperienceItem[] = [
     summary:
       "Leading credit risk, digital lending, and enterprise data science initiatives that support automated decisions, portfolio growth, and proactive risk management across the bank.",
     focus: "Credit intelligence · Lending systems · MLOps",
-    outcome: "KES 5B+ disbursements supported",
+    outcome: "KES 10B+ disbursements supported",
     highlights: [
-      "Built and deployed short-term lending models that supported over KES 5B in disbursements while keeping NPL below 6%",
+      "Built and deployed short-term lending models that supported over KES 10B in disbursements while keeping NPL below 6%",
       "Developed credit scoring, behavioural scorecards, early warning systems, and CRB-enhanced lending workflows for unsecured and micro-business products",
       "Delivered production data science systems, Oracle-to-Python/SQL analytics, Power BI reporting, and mentorship across model governance and business adoption"
     ]
@@ -405,7 +405,7 @@ export default function Home() {
             </div>
             <div className="portrait-caption">
               <span>Impact snapshot</span>
-              <strong>KES 5B+ supported in lending disbursements</strong>
+              <strong>KES 10B+ supported in lending disbursements</strong>
               <p>
                 Building production ML systems across credit scoring, explainability, monitoring,
                 reporting, and financial inclusion.
