@@ -1,29 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
 const STORAGE_KEY = "bosire-theme";
+const THEME_EVENT = "bosire-theme-change";
+
+const subscribe = (callback: () => void) => {
+  window.addEventListener("storage", callback);
+  window.addEventListener(THEME_EVENT, callback);
+
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(THEME_EVENT, callback);
+  };
+};
+
+const getThemeSnapshot = (): Theme =>
+  window.localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
+
+const getServerThemeSnapshot = (): Theme => "light";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") {
-      return "light";
-    }
-
-    return window.localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
-  });
+  const theme = useSyncExternalStore(subscribe, getThemeSnapshot, getServerThemeSnapshot);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
   const handleToggle = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
 
-    setTheme(nextTheme);
+    window.localStorage.setItem(STORAGE_KEY, nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    window.dispatchEvent(new Event(THEME_EVENT));
   };
 
   return (
