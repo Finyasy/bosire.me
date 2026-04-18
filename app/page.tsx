@@ -19,6 +19,9 @@ type ExperienceItem = {
   focus: string;
   outcome: string;
   highlights: string[];
+  logo?: string;
+  logoAlt?: string;
+  logoClass?: string;
 };
 
 type Project = {
@@ -39,6 +42,8 @@ type EducationItem = {
   award: string;
   institution: string;
   details: string;
+  logo?: string;
+  logoClass?: string;
 };
 
 type Certification = {
@@ -89,6 +94,9 @@ const experience: ExperienceItem[] = [
     period: "Mar 2023 - Present",
     title: "Senior Data Scientist",
     organization: "I&M Bank Ltd · Enterprise Data Office",
+    logo: "/images/im-bank-logo.jpeg",
+    logoAlt: "I&M Bank logo",
+    logoClass: "experience-logo-im-bank",
     summary:
       "Leading credit risk, digital lending, and enterprise data science initiatives that support automated decisions, portfolio growth, and proactive risk management across the bank.",
     focus: "Credit intelligence · Lending systems · MLOps",
@@ -103,6 +111,9 @@ const experience: ExperienceItem[] = [
     period: "May 2022 - Mar 2023",
     title: "Software Developer",
     organization: "Moringa School",
+    logo: "/images/moringa-logo.png",
+    logoAlt: "Moringa School logo",
+    logoClass: "experience-logo-moringa",
     summary:
       "Built full-stack applications, practiced agile delivery, and shipped tested products across modern web stacks.",
     focus: "Full-stack delivery · Mentorship · Product thinking",
@@ -117,6 +128,9 @@ const experience: ExperienceItem[] = [
     period: "Jan 2020 - May 2022",
     title: "Data Scientist",
     organization: "Twiga Foods",
+    logo: "/images/twiga-logo.jpg",
+    logoAlt: "Twiga Foods logo",
+    logoClass: "experience-logo-twiga",
     summary:
       "Turned operational, demand, and supply-chain data into forecasting and optimization insights inside a fast-moving e-commerce business.",
     focus: "Forecasting · Operations analytics · Supply optimization",
@@ -131,6 +145,9 @@ const experience: ExperienceItem[] = [
     period: "Jan 2019 - Dec 2019",
     title: "Data Scientist",
     organization: "TechCamp Kenya",
+    logo: "/images/techcamp-logo.jpeg",
+    logoAlt: "TechCamp Kenya logo",
+    logoClass: "experience-logo-techcamp",
     summary:
       "Delivered business intelligence and predictive solutions, including production-ready credit scoring and anomaly detection workflows.",
     focus: "Consulting analytics · Predictive modeling · Deployment",
@@ -148,6 +165,7 @@ const education: EducationItem[] = [
     period: "Sep 2024 - Dec 2026",
     award: "MSc, Computational Intelligence",
     institution: "University of Nairobi",
+    logo: "/images/uon-logo.png",
     details:
       "Multi Modal Machine Learning in Natural Language Processing."
   },
@@ -155,6 +173,8 @@ const education: EducationItem[] = [
     period: "2022",
     award: "Full Stack Software Engineering",
     institution: "Moringa School",
+    logo: "/images/moringa-logo.png",
+    logoClass: "education-logo-moringa",
     details:
       "Applied training in modern web development, product delivery, and collaborative software engineering."
   },
@@ -162,8 +182,17 @@ const education: EducationItem[] = [
     period: "2014 - 2018",
     award: "BSc. Actuarial Science",
     institution: "University of Nairobi",
+    logo: "/images/uon-logo.png",
     details:
       "Strong quantitative foundation in statistics, modeling, probability, and decision-focused analytical thinking."
+  },
+  {
+    period: "2014 - Present",
+    award: "Student Actuary",
+    institution: "Institute and Faculty of Actuaries",
+    logo: "/images/ifoa-logo.png",
+    details:
+      "Ongoing professional actuarial qualification with 2 passed papers: Actuarial Mathematics and Actuarial Statistics."
   }
 ];
 
@@ -560,7 +589,20 @@ export default function Home() {
           {experience.map((item) => (
             <article key={`${item.period}-${item.title}`} className="timeline-card">
               <div className="timeline-meta">
-                <span>{item.period}</span>
+                <div className="timeline-header">
+                  {item.logo ? (
+                    <div className="experience-logo-wrap">
+                      <Image
+                        src={item.logo}
+                        alt={item.logoAlt ?? item.organization}
+                        width={140}
+                        height={56}
+                        className={`experience-logo ${item.logoClass ?? ""}`.trim()}
+                      />
+                    </div>
+                  ) : null}
+                  <span>{item.period}</span>
+                </div>
                 <h3>{item.title}</h3>
                 <p>{item.organization}</p>
                 <div className="timeline-badges">
@@ -589,6 +631,17 @@ export default function Home() {
         <div className="education-grid">
           {education.map((item) => (
             <article key={`${item.period}-${item.award}`} className="education-card">
+              {item.logo ? (
+                <div className="education-logo-wrap">
+                  <Image
+                    src={item.logo}
+                    alt={item.institution}
+                    width={325}
+                    height={101}
+                    className={`education-logo ${item.logoClass ?? ""}`.trim()}
+                  />
+                </div>
+              ) : null}
               <span>{item.period}</span>
               <h3>{item.award}</h3>
               <p>{item.institution}</p>

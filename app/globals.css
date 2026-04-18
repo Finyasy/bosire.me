@@ -1,4 +1,8 @@
 :root {
+  --font-body:
+    "Manrope", "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    "Space Grotesk", "Avenir Next Condensed", "Arial Narrow", "Segoe UI", sans-serif;
   --bg-start: #f8faff;
   --bg-mid: #fbfcff;
   --bg-end: #f5f7fc;
@@ -18,6 +22,8 @@
   --signal-border: rgba(22, 35, 59, 0.08);
   --surface-tint: rgba(99, 102, 241, 0.06);
   --image-wash: #e9efff;
+  --logo-surface: rgba(255, 255, 255, 0.98);
+  --logo-line: rgba(22, 35, 59, 0.1);
   --aurora-one: rgba(99, 102, 241, 0.05);
   --aurora-two: rgba(255, 122, 89, 0.04);
   --shadow: 0 24px 70px rgba(16, 24, 40, 0.08);
@@ -46,6 +52,8 @@
   --signal-border: rgba(164, 187, 212, 0.14);
   --surface-tint: rgba(255, 255, 255, 0.06);
   --image-wash: #0d192d;
+  --logo-surface: rgba(248, 250, 252, 0.98);
+  --logo-line: rgba(160, 174, 192, 0.18);
   --aurora-one: rgba(112, 225, 200, 0.18);
   --aurora-two: rgba(246, 183, 90, 0.14);
   --shadow: 0 24px 80px rgba(3, 9, 18, 0.45);
@@ -936,7 +944,7 @@ img {
 
 .timeline-card {
   display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  grid-template-columns: minmax(280px, 0.86fr) minmax(0, 1.14fr);
   gap: 22px;
   padding: 26px;
   border-radius: 24px;
@@ -958,7 +966,31 @@ img {
 }
 
 .education-card {
+  display: grid;
+  grid-template-rows: 80px auto;
+  align-content: start;
   padding: 24px;
+}
+
+.education-logo-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: 80px;
+  margin-bottom: 18px;
+}
+
+.education-logo {
+  max-width: min(100%, 160px);
+  max-height: 56px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.education-logo-moringa {
+  max-width: min(100%, 160px);
+  max-height: 60px;
 }
 
 .education-card span,
@@ -995,8 +1027,71 @@ img {
   color: var(--muted);
 }
 
+.timeline-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.timeline-header span {
+  margin: 0;
+  color: color-mix(in srgb, var(--text) 82%, var(--muted));
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .timeline-meta p {
   margin: 0;
+}
+
+.experience-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  min-width: 116px;
+  padding: 8px 12px;
+  border: 1px solid var(--logo-line);
+  border-radius: 18px;
+  background: var(--logo-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 10px 22px rgba(16, 24, 40, 0.08);
+}
+
+.experience-logo {
+  width: auto;
+  height: auto;
+  max-width: 138px;
+  max-height: 46px;
+  object-fit: contain;
+  filter: saturate(1.04) contrast(1.04);
+}
+
+.experience-logo-im-bank {
+  max-width: 132px;
+  max-height: 44px;
+  border-radius: 8px;
+}
+
+.experience-logo-moringa {
+  max-width: 124px;
+  max-height: 40px;
+}
+
+.experience-logo-twiga {
+  max-width: 92px;
+  max-height: 92px;
+  border-radius: 999px;
+}
+
+.experience-logo-techcamp {
+  max-width: 138px;
+  max-height: 58px;
+  border-radius: 10px;
 }
 
 .timeline-badges {
@@ -1245,6 +1340,16 @@ img {
 
   .theme-toggle {
     justify-self: start;
+  }
+
+  .timeline-header {
+    grid-template-columns: 104px 1fr;
+    gap: 12px;
+  }
+
+  .experience-logo-wrap {
+    min-width: 104px;
+    padding: 8px 10px;
   }
 
   .hero,
