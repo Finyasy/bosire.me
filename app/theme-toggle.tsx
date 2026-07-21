@@ -17,8 +17,16 @@ const subscribe = (callback: () => void) => {
   };
 };
 
-const getThemeSnapshot = (): Theme =>
-  window.localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
+const getThemeSnapshot = (): Theme => {
+  const stored = window.localStorage.getItem(STORAGE_KEY);
+  if (stored === "dark" || stored === "light") {
+    return stored;
+  }
+
+  // No explicit choice yet: mirror what the theme-init script resolved
+  // (which already accounts for the OS colour-scheme preference).
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+};
 
 const getServerThemeSnapshot = (): Theme => "light";
 

@@ -1,10 +1,7 @@
 import ThemeToggle from "./theme-toggle";
 import Image from "next/image";
-
-type Metric = {
-  value: string;
-  label: string;
-};
+import Metrics, { type Metric } from "./metrics";
+import ScrollEnhancements from "./scroll-enhancements";
 
 type SkillGroup = {
   title: string;
@@ -65,13 +62,27 @@ const navItems = [
   { label: "Case Studies", href: "#case-studies" },
   { label: "Experience", href: "#experience" },
   { label: "Education", href: "#education" },
+  { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" }
 ];
 
 const metrics: Metric[] = [
-  { value: "KES 10B+", label: "AI-driven lending disbursements supported" },
-  { value: "90%+", label: "Forecasting accuracy delivered on operational models" },
-  { value: "7+ years", label: "Hands-on ML, NLP, and production data work" }
+  {
+    prefix: "KES ",
+    value: 10,
+    suffix: "B+",
+    label: "AI-driven lending disbursements supported"
+  },
+  {
+    value: 90,
+    suffix: "%+",
+    label: "Forecasting accuracy delivered on operational models"
+  },
+  {
+    value: 7,
+    suffix: "+ years",
+    label: "Hands-on ML, NLP, and production data work"
+  }
 ];
 
 const skillGroups: SkillGroup[] = [
@@ -94,7 +105,7 @@ const experience: ExperienceItem[] = [
     period: "Mar 2023 - Present",
     title: "Senior Data Scientist",
     organization: "I&M Bank Ltd · Enterprise Data Office",
-    logo: "/images/im-bank-logo.jpeg",
+    logo: "/images/im-bank-logo.png",
     logoAlt: "I&M Bank logo",
     logoClass: "experience-logo-im-bank",
     summary:
@@ -333,6 +344,10 @@ const projects: Project[] = [
 export default function Home() {
   return (
     <main className="page-shell">
+      <a className="skip-link" href="#about">
+        Skip to content
+      </a>
+      <ScrollEnhancements />
       <div className="aurora aurora-one" />
       <div className="aurora aurora-two" />
 
@@ -341,14 +356,14 @@ export default function Home() {
           Bryan Bosire
         </a>
         <div className="topbar-actions">
-          <nav className="topnav" aria-label="Section navigation">
+          <nav className="topnav" aria-label="Section navigation" data-spy-nav>
             {navItems.map((item) => (
               <a key={item.href} href={item.href}>
                 {item.label}
               </a>
             ))}
           </nav>
-          <nav className="mobile-topnav" aria-label="Mobile section navigation">
+          <nav className="mobile-topnav" aria-label="Mobile section navigation" data-spy-nav>
             {navItems.map((item) => (
               <a key={item.href} href={item.href}>
                 {item.label}
@@ -416,11 +431,11 @@ export default function Home() {
       </section>
 
       <section className="section-grid" id="about">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <p className="eyebrow">About</p>
           <h2>Impact-driven, research-aware, and product-minded.</h2>
         </div>
-        <div className="about-panel">
+        <div className="about-panel reveal">
           <p>
             My background sits at the intersection of machine learning, data science, and business
             problem-solving. I enjoy taking ambiguous challenges, shaping them into measurable
@@ -435,18 +450,11 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="metrics">
-          {metrics.map((metric) => (
-            <article key={metric.label} className="metric-card">
-              <strong>{metric.value}</strong>
-              <span>{metric.label}</span>
-            </article>
-          ))}
-        </div>
+        <Metrics metrics={metrics} />
 
         <div className="skills-layout">
           {skillGroups.map((group) => (
-            <article key={group.title} className="skill-card">
+            <article key={group.title} className="skill-card reveal">
               <h3>{group.title}</h3>
               <div className="tag-list">
                 {group.items.map((item) => (
@@ -461,7 +469,7 @@ export default function Home() {
       </section>
 
       <section className="section-grid" id="projects">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <p className="eyebrow">Selected Work</p>
           <h2>Featured repositories that best represent product depth and engineering range.</h2>
         </div>
@@ -469,10 +477,11 @@ export default function Home() {
           {projects.map((project) => (
             <a
               key={project.title}
-              className="project-card"
+              className="project-card reveal"
               href={project.href}
               target="_blank"
               rel="noreferrer"
+              aria-label={`${project.title} — ${project.eyebrow} (opens on GitHub in a new tab)`}
             >
               <div
                 className={`project-image-wrap ${project.accent} ${
@@ -558,13 +567,13 @@ export default function Home() {
       </section>
 
       <section className="section-grid" id="case-studies">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <p className="eyebrow">Case Studies</p>
           <h2>Two examples of business-facing machine learning impact.</h2>
         </div>
         <div className="case-study-grid">
           {caseStudies.map((study) => (
-            <article key={study.name} className="case-study-card">
+            <article key={study.name} className="case-study-card reveal">
               <div className="case-study-top">
                 <p className="eyebrow">{study.name}</p>
                 <strong>{study.impact}</strong>
@@ -581,13 +590,13 @@ export default function Home() {
       </section>
 
       <section className="section-grid" id="experience">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <p className="eyebrow">Experience</p>
           <h2>Professional experience focused on production delivery.</h2>
         </div>
         <div className="timeline">
           {experience.map((item) => (
-            <article key={`${item.period}-${item.title}`} className="timeline-card">
+            <article key={`${item.period}-${item.title}`} className="timeline-card reveal">
               <div className="timeline-meta">
                 <div className="timeline-header">
                   {item.logo ? (
@@ -624,13 +633,13 @@ export default function Home() {
       </section>
 
       <section className="section-grid" id="education">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <p className="eyebrow">Education</p>
           <h2>Academic grounding and structured technical training.</h2>
         </div>
         <div className="education-grid">
           {education.map((item) => (
-            <article key={`${item.period}-${item.award}`} className="education-card">
+            <article key={`${item.period}-${item.award}`} className="education-card reveal">
               {item.logo ? (
                 <div className="education-logo-wrap">
                   <Image
@@ -652,13 +661,13 @@ export default function Home() {
       </section>
 
       <section className="section-grid" id="certifications">
-        <div className="section-heading">
+        <div className="section-heading reveal">
           <p className="eyebrow">Certifications</p>
           <h2>Credentials that reinforce cloud and machine learning practice.</h2>
         </div>
         <div className="cert-grid">
           {certifications.map((item) => (
-            <article key={`${item.title}-${item.year}`} className="cert-card">
+            <article key={`${item.title}-${item.year}`} className="cert-card reveal">
               {item.year ? <span>{item.year}</span> : null}
               <h3>{item.title}</h3>
               <p>{item.issuer}</p>
@@ -668,8 +677,8 @@ export default function Home() {
       </section>
 
       <section className="section-grid contact-section" id="contact">
-        <div className="contact-card">
-          <div className="section-heading">
+        <div className="contact-card reveal">
+          <div className="section-heading reveal">
             <p className="eyebrow">Contact</p>
             <h2>Open to thoughtful teams, ambitious products, and meaningful ML work.</h2>
           </div>
@@ -697,6 +706,24 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <footer className="site-footer">
+        <span>© {new Date().getFullYear()} Bryan Bosire. Built in Nairobi.</span>
+        <div className="site-footer-links">
+          <a href="https://github.com/Finyasy" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/bryan-b-a67a1078"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a href="mailto:bryanbosire@gmail.com">Email</a>
+          <a href="#home">Back to top</a>
+        </div>
+      </footer>
     </main>
   );
 }
